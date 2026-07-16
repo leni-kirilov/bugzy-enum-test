@@ -17,3 +17,9 @@ function applyDiscount(db, userId, code, cartTotal) {
 }
 
 module.exports = { applyDiscount };
+
+function logCharge(db, userId, amount) {
+  db.query("INSERT INTO audit_log (msg) VALUES ('charge " + amount + " for user " + userId + "')");
+}
+
+module.exports.logCharge = logCharge;
